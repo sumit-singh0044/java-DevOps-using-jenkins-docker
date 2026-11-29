@@ -14,5 +14,41 @@ services:
       timeout: 5s
       retries: 20
 
+  billing-service:
+    build:
+      context: .
+      dockerfile: billing-service/Dockerfile
+    container_name: billing-service
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    ports:
+      - "5052:5052"
+
+  user-registration:
+    build:
+      context: .
+      dockerfile: user-registration/Dockerfile
+    container_name: user-registration
+    depends_on:
+      mysql:
+        condition: service_healthy
+      billing-service:
+        condition: service_started
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      BILLING_SERVICE_URL: http://billing-service:5052
+    ports:
+      - "5051:5051"
+
+
 volumes:
   mysql-data:

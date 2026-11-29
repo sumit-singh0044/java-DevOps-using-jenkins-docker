@@ -1,0 +1,25 @@
+docker compose up -d
+
+
+docker run -d --name microservices-mysql \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -p 3306:3306 \
+  -v mysql-data:/var/lib/mysql \
+  mysql:8.4
+
+docker compose ps          # containers of this project
+docker images              # images on your machine (mysql:8.4 will be listed)
+docker compose stop        # stop, keep container
+docker compose down        # remove container and network, keep the data volume
+docker compose down -v     # also delete the data volume
+
+docker compose up -d --build   //build and run the conatiner using yml file
+docker compose ps
+docker compose logs -f user-registration billing-service
+
+Invoke-RestMethod http://localhost:5051/api/users
+Invoke-RestMethod http://localhost:5051/api/users/1
+Invoke-RestMethod http://localhost:5052/api/billing/accounts/1
+
+docker compose exec mysql mysql -uroot -proot   //connected the mysql conatiner of docker
+

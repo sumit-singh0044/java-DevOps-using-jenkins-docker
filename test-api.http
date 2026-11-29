@@ -1,0 +1,18 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### Get All Users
+GET http://localhost:5051/api/users
+Accept: application/json
+
+### Register User
+POST http://localhost:5051/api/users
+Content-Type: application/json
+
+{
+  "name": "Sumit Kumar",
+  "email": "sumit.kumar@gmail.com"
+}
+
+###
