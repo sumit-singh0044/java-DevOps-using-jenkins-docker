@@ -1,9 +1,17 @@
-
 pipeline {
     agent any
 
-    stages {
+    options {
+        skipDefaultCheckout(true)   // avoid the duplicate checkout
+    }
 
+    environment {
+        // pin the project name so Jenkins always updates the same stack,
+        // whatever the job is called
+        COMPOSE_PROJECT_NAME = 'microservices-demo'
+    }
+
+    stages {
         stage('Checkout') {
             steps {
                 echo 'Starting source code checkout from Git repository...'
@@ -27,15 +35,19 @@ pipeline {
                 echo 'Docker images built successfully!'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Starting containers with the new images...'
+                sh 'docker compose up -d'
+                sh 'docker compose ps'
+                echo 'Deployment completed!'
+            }
+        }
     }
 
     post {
-        success {
-            echo 'Pipeline completed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed! Please check the Jenkins console logs.'
-        }
+        success { echo 'Pipeline completed successfully!' }
+        failure { echo 'Pipeline failed! Please check the Jenkins console logs.' }
     }
 }
