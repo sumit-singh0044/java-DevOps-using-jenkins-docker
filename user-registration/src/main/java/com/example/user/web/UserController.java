@@ -21,6 +21,8 @@ public class UserController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public User register(@Valid @RequestBody RegisterUserRequest request) {
+
+        System.out.println("post mapping invoked");
         return service.register(request.name(), request.email());
     }
 
