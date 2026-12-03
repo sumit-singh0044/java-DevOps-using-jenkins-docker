@@ -331,4 +331,4 @@ docker volume ls             # list volumes
 - The ngrok URL makes Jenkins reachable from the internet. Keep the admin login enabled with a strong password, and stop ngrok when not needed.
 - Mounting `docker.sock` and running Jenkins as root gives it full control of Docker on the host. Use this setup for local development only.
 - Never commit the ngrok authtoken or other credentials.
-- Alternative without any tunnel: use **Build Triggers → Poll SCM** (e.g. `H/2 * * * *`) so Jenkins checks GitHub on a schedule.
+- Alternative without any tunnel: use **Build Triggers → Poll SCM** (e.g. `H/2 * * * *`) so Jenkins checks GitHub on a schedule..
