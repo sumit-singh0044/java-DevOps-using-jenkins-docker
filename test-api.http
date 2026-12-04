@@ -14,5 +14,20 @@ Content-Type: application/json
   "name": "Sumit Kumar",
   "email": "sumit.kumar-new-test@gmail.com"
 }
+###
+
+
+#via gateway
+
+POST http://localhost:5050/api/users
+Content-Type: application/json
+
+{
+  "name": "Sumit Kumar",
+  "email": "sumit.kumar-new-test-gateway@gmail.com"
+}
 
 ###
+GET http://localhost:5050/api/users
+Content-Type: application/json
+
