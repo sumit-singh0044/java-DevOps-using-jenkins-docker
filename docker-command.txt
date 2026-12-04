@@ -36,5 +36,5 @@ docker compose exec jenkins docker version
 docker compose exec jenkins docker compose version
 
 
-docker stop $(docker ps -q) //stop all container
+docker stop $(docker ps -q) //stop all containers
 
