@@ -27,6 +27,7 @@ services:
       DB_PORT: 3306
       DB_USERNAME: root
       DB_PASSWORD: root
+      OTEL_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
     ports:
       - "5052:5052"
 
@@ -46,9 +47,17 @@ services:
       DB_USERNAME: root
       DB_PASSWORD: root
       BILLING_SERVICE_URL: http://billing-service:5052
+      OTEL_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
     ports:
       - "5051:5051"
 
+  jaeger:
+    image: jaegertracing/jaeger:2.17.0
+    container_name: jaeger
+    ports:
+      - "16686:16686"   # Jaeger UI
+      - "4317:4317"     # OTLP gRPC
+      - "4318:4318"     # OTLP HTTP (your services send here)
 
 volumes:
   mysql-data:
